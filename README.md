@@ -1,7 +1,7 @@
 # 2026 Fantasy Draft Board
 
 Live NFL depth charts joined to consensus ADP, last season's box scores, snap
-share and a Vegas-priced schedule — built to be the one page open on draft day.
+share and a Vegas-priced schedule. I built it to be the one page open on draft day.
 
 **→ [jampick.github.io/NFL_Depth_Chart](https://jampick.github.io/NFL_Depth_Chart/)**
 
@@ -13,7 +13,7 @@ in the browser.
 
 | View | What it answers |
 |------|-----------------|
-| **Depth charts** | All 32 rooms in coach's order — starter/backup slotting, X/Z/slot roles, handcuffs, injuries, rookies, last season's per-game production behind each row |
+| **Depth charts** | All 32 rooms in coach's order: starter/backup slotting, X/Z/slot roles, handcuffs, injuries, rookies, last season's per-game production behind each row |
 | **Big board** | The whole pool, sortable on any column, with a draft-range whisker showing where each player actually went across thousands of mock drafts |
 | **Value map** | Positional value curves (where the cliffs are, where positions cross) and a cost-vs-production scatter with a separate trend per position |
 | **Bye planner** | Which weeks the draftable pool disappears, by position, plus your own roster's exposure |
@@ -21,7 +21,7 @@ in the browser.
 | **Draft room** | Mark players as they go, watch tier counts drain, see best available and who can wait |
 
 Scoring format (PPR / half / standard / superflex) and league size (8–14) are
-live controls — every number on the page recomputes, including replacement level
+live controls. Every number on the page recomputes, including replacement level
 and therefore VORP.
 
 ## Sources
@@ -37,20 +37,20 @@ and therefore VORP.
 These are computed here from the sources above. They are **not** third-party
 projections, and the site says so:
 
-- **Tiers** — a wall goes up where the gap between consecutive ADPs exceeds the
+- Tiers: a wall goes up where the gap between consecutive ADPs exceeds the
   market's own noise about those two players (0.8 × the mean of their standard
   deviations), capped so no tier exceeds eight. A tier break means drafters treat
   the two players as different classes, not that a projection separates them.
-- **Market value curve** — 2025 actual fantasy points by positional finish,
+- Market value curve: 2025 actual fantasy points by positional finish,
   smoothed. A player's expected value is that curve read at his current
   positional ADP rank.
-- **VORP** — the curve at his rank minus the curve at replacement level, where
+- VORP: the curve at his rank minus the curve at replacement level, where
   replacement follows league size and roster shape (1QB/2RB/3WR/1TE/1FLEX, with
   flex absorption folded in; superflex moves the QB line).
-- **Strength of schedule** — PPR points each 2026 opponent allowed to that
+- Strength of schedule: PPR points each 2026 opponent allowed to that
   position per game in 2025, averaged across weeks 1–17 and again across 15–17.
   A blunt instrument; the extremes are still worth knowing.
-- **Implied team total** — `total_line / 2 ± spread_line / 2` from the closing
+- Implied team total: `total_line / 2 ± spread_line / 2` from the closing
   lines. Only weeks 1–6 are priced this far out, so it reads as an early-season
   scoring environment, not a season-long projection.
 
@@ -62,7 +62,7 @@ python tools/build_data.py      # join, derive, write site/data.js
 python -m http.server -d site 8777
 ```
 
-`data/` is gitignored — it is a cache, and `fetch_sources.py` rebuilds it.
+`data/` is gitignored. It is a cache, and `fetch_sources.py` rebuilds it.
 
 ## Deployment
 
@@ -83,13 +83,13 @@ injuries and schedule keep updating on top of the final preseason market.
 ## Design notes
 
 Position colours are the blue / yellow / magenta / green slots of a validated
-categorical palette — the only four-hue subset that clears the colourblind and
+categorical palette (the only four-hue subset that clears the colourblind and
 normal-vision separation gates in *both* light and dark mode when all pairs can
-appear together (as they do in the scatter). Because two of those hues fall under
+appear together, as they do in the scatter). Because two of those hues fall under
 3:1 against the light surface, **every position mark also carries its literal
 letters**, and text inside a coloured fill picks white or ink from that fill's
-luminance. Don't strip the letters off the chips — they're the accessibility
-relief the palette depends on, not decoration.
+luminance. Don't strip the letters off the chips; the palette
+depends on them for accessibility.
 
 ## Licence
 

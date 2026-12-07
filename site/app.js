@@ -341,7 +341,7 @@ function sortVal(p, k) {
 
 function renderBoard(root) {
   root.appendChild(vhead("Big board",
-    "The full pool, sorted however you like — and the table view for every chart on this site. " +
+    "The full pool, sorted however you like, and the table view for every chart on this site. " +
     "Draft range is where this player actually went across " +
     (D.meta.adp[state.fmt].total_drafts || 0).toLocaleString() +
     " mock drafts: the bar spans his earliest to latest pick, the dot is the average. " +
@@ -483,7 +483,7 @@ function boardTiles(ps) {
 function renderValue(root) {
   root.appendChild(vhead("Value map",
     "Two ways to see what a pick is worth. The curves show how fast each position " +
-    "decays — where they cross is where positional scarcity should change your pick. " +
+    "decays; where they cross is where positional scarcity should change your pick. " +
     "The scatter puts last season's production against this season's price."));
   root.appendChild(vorpCurveChart());
   root.appendChild(costProductionChart());
@@ -516,7 +516,7 @@ function vorpCurveChart() {
     "Positional value curves",
     "Value over replacement against draft cost, one line per position, at " + state.size +
     "-team " + (state.fmt === "superflex" ? "superflex" : state.fmt) + ". " +
-    "A steep stretch is a cliff — the players after it are worth materially less. " +
+    "A steep stretch is a cliff: the players after it are worth materially less. " +
     "Where a line drops under another, the other position is the better pick.",
     POS.map(function (p) { return { label: p, color: posColor(p), line: true }; }));
 
@@ -613,7 +613,7 @@ function costProductionChart() {
     "Cost against production",
     "2025 " + sc.toUpperCase() + " points per game against 2026 ADP, for players with at least six " +
     "games. Each position gets its own trend line, so a dot is cheap or expensive relative to " +
-    "what its position normally costs — quarterbacks outscore everyone, and comparing them to " +
+    "what its position normally costs. Quarterbacks outscore everyone, and comparing them to " +
     "the field would just say so. Sitting above your position's line is the interesting place. " +
     "Rookies and role-changers have no dot at all, and that absence is the whole risk.",
     POS.map(function (p) { return { label: p, color: posColor(p) }; }));
@@ -875,7 +875,7 @@ function rosterByeCard(mine, weeks) {
 function renderSos(root) {
   root.appendChild(vhead("Schedule",
     "How friendly each 2026 slate looks. Positional strength is what those opponents gave " +
-    "up to the position in 2025 — a blunt instrument, but the extremes are real. The " +
+    "up to the position in 2025. It is a blunt instrument, but the extremes are real. The " +
     "implied-total column is the betting market's view of each offence, and it is the " +
     "sharper signal of the two."));
 
@@ -935,7 +935,7 @@ function renderSos(root) {
         var dev = (16.5 - s.fpa_rk) / 15.5;                 // +1 softest, -1 hardest
         paint(td, divColor(dev));
         td.style.borderRadius = "5px";
-        td.title = pos + " schedule rank " + s.fpa_rk + " of 32 — opponents allowed " +
+        td.title = pos + " schedule rank " + s.fpa_rk + " of 32. Opponents allowed " +
                    s.fpa + " PPR/gm to " + pos + "s in 2025.";
       }
       tr.appendChild(td);
@@ -946,7 +946,7 @@ function renderSos(root) {
       paint(tdpo, divColor((16.5 - po) / 15.5));
       tdpo.style.borderRadius = "5px";
       tdpo.title = "Fantasy playoff weeks 15-17 " + poPos + " schedule rank " + po +
-                   " of 32 — opponents allowed " + t.sos[poPos].po + " PPR/gm to " +
+                   " of 32. Opponents allowed " + t.sos[poPos].po + " PPR/gm to " +
                    poPos + "s in 2025.";
     }
     tr.appendChild(tdpo);
@@ -970,8 +970,8 @@ function divColor(dev) {
 function renderRoom(root) {
   var mine = drafteds();
   root.appendChild(vhead("Draft room",
-    "Mark players as they come off the board — from here, the big board, or any player " +
-    "card — and this view keeps track of what is left. Tier counts are the thing to watch: " +
+    "Mark players as they come off the board (from here, the big board, or any player " +
+    "card) and this view keeps track of what is left. Tier counts are the thing to watch: " +
     "when a tier is down to its last one or two, the players after it are a real step down. " +
     "Your board is saved in this browser only."));
 
@@ -992,7 +992,7 @@ function renderRoom(root) {
   var reach = avail.filter(function (p) { return adpOf(p).adp >= nextPick + 12; })
     .sort(function (a, b) { return (vorpOf(b) || -1e5) - (vorpOf(a) || -1e5); })[0];
   if (reach) tiles.appendChild(tile("Can probably wait", reach.name,
-    "ADP " + one(adpOf(reach).adp) + " — likely there next round"));
+    "ADP " + one(adpOf(reach).adp) + ", likely there next round"));
   root.appendChild(tiles);
 
   var grid = el("div", "roomgrid");
@@ -1011,7 +1011,7 @@ function renderRoom(root) {
     var curTier = tierOf(left[0]);
     var inTier = left.filter(function (p) { return tierOf(p) === curTier; }).length;
     var warn = el("div", "tierwall",
-      inTier + " left in tier " + (curTier || "?") + (inTier <= 2 ? " — the wall is next" : ""));
+      inTier + " left in tier " + (curTier || "?") + (inTier <= 2 ? ". The wall is next" : ""));
     if (inTier > 2) warn.style.color = "var(--text-3)";
     card.appendChild(warn);
 
@@ -1164,7 +1164,7 @@ function openDrawer(p) {
     var no = el("div", "dsec");
     no.appendChild(el("h4", null, "2025 production"));
     no.appendChild(el("p", "emptynote",
-      p.rookie ? "Rookie — no NFL snaps yet. Price him on draft capital and role, not on this page."
+      p.rookie ? "Rookie, no NFL snaps yet. Price him on draft capital and role, not on this page."
                : "No 2025 regular-season box score on file."));
     body.appendChild(no);
   }
@@ -1270,7 +1270,7 @@ function scheduleStrip(t, pos) {
     d.appendChild(el("b", null, (g.home ? "" : "@") + g.opp));
     d.appendChild(el("small", null, "w" + wk));
     d.title = "Week " + wk + " " + (g.home ? "vs " : "at ") + g.opp +
-      " — allowed " + D.defense.allowed[pos][g.opp] + " PPR/gm to " + pos +
+      ", allowed " + D.defense.allowed[pos][g.opp] + " PPR/gm to " + pos +
       "s in 2025 (rank " + rank + "/32)" + (g.imp != null ? ", implied total " + g.imp : "");
     strip.appendChild(d);
   });
@@ -1439,7 +1439,7 @@ function boot() {
   stamp();
   setInterval(stamp, 60000);
   checkedAt();
-  $("#sources").textContent = "Sources — " + D.meta.sources.join("  ·  ");
+  $("#sources").textContent = "Sources: " + D.meta.sources.join("  ·  ");
 
   bind();
   render();
