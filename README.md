@@ -5,8 +5,8 @@ share and a Vegas-priced schedule. I built it to be the one page open on draft d
 
 **→ [jampick.github.io/NFL_Depth_Chart](https://jampick.github.io/NFL_Depth_Chart/)**
 
-Static site, no build step, no backend. A Python pipeline pulls five public
-sources and bakes everything into a single `site/data.js`; the page does the rest
+Static site, no build step, no backend. A Python pipeline pulls from three
+public sources and bakes everything into a single `site/data.js`; the page does the rest
 in the browser.
 
 ## What's in it
@@ -57,7 +57,7 @@ projections, and the site says so:
 ## Running it
 
 ```bash
-python tools/fetch_sources.py   # pull all five sources into data/ (~28 MB)
+python tools/fetch_sources.py   # pull all three sources into data/ (~28 MB)
 python tools/build_data.py      # join, derive, write site/data.js
 python -m http.server -d site 8777
 ```
